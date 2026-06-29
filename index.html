@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TOOT — Studio · Sitges</title>
+<meta name="description" content="TOOT — estudio de moda de mujer. Diseñado en Barcelona. Curated by MRA. Sitges." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bone:#F4F1EA;
+    --bone-2:#EDE8DE;
+    --ink:#1B1A17;
+    --muted:#6E665B;
+    --taupe:#8A7B6B;
+    --line:#D9D2C6;
+    --card:#EAE5DB;
+    --white:#FBFAF6;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    background:var(--bone);
+    color:var(--ink);
+    font-weight:300;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.01em;line-height:1.05}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(244,241,234,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.32em;padding-left:.32em;display:flex;align-items:center}
+  .brand small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.42em;color:var(--muted);font-weight:400;margin-top:-4px;padding-left:.06em}
+  .brand-logo{height:38px;width:auto;display:block}
+  .nav-links{display:flex;gap:30px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+  .nav-links a{color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-right{display:flex;align-items:center;gap:18px}
+  .lang{display:flex;gap:2px;font-size:11px;letter-spacing:.1em}
+  .lang button{
+    background:none;border:none;cursor:pointer;color:var(--muted);
+    font-family:var(--sans);padding:4px 5px;letter-spacing:.1em;text-transform:uppercase;
+  }
+  .lang button.active{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+  .cart-btn{background:none;border:none;cursor:pointer;font-family:var(--sans);
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);display:flex;gap:7px;align-items:center}
+  .cart-count{background:var(--ink);color:var(--bone);border-radius:50%;
+    width:18px;height:18px;font-size:10px;display:flex;align-items:center;justify-content:center}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:64px 0;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+  .hero .eyebrow{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--taupe);margin-bottom:24px}
+  .hero-logo{width:min(440px,84%);height:auto;display:block;margin:0 0 4px}
+  .hero .lede{max-width:520px;margin-top:22px;font-size:16px;color:var(--muted);letter-spacing:.01em}
+  .hero-cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+  .hero-photo{aspect-ratio:4/5;overflow:hidden;background:var(--card)}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
+
+  .btn{
+    display:inline-block;font-family:var(--sans);font-size:12px;letter-spacing:.18em;
+    text-transform:uppercase;padding:15px 30px;border:1px solid var(--ink);cursor:pointer;
+    background:var(--ink);color:var(--bone);transition:.2s
+  }
+  .btn:hover{background:transparent;color:var(--ink)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--bone)}
+
+  /* ---------- Section heads ---------- */
+  .sec{padding:80px 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:42px;flex-wrap:wrap;gap:10px}
+  .sec-head h2{font-size:clamp(30px,4.5vw,46px);font-style:italic}
+  .sec-head .meta{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe)}
+
+  /* ---------- Products ---------- */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 26px}
+  .card{cursor:default}
+  .ph{
+    position:relative;aspect-ratio:3/4;background:var(--card);overflow:hidden;
+    display:flex;align-items:flex-end;justify-content:center;
+    border:1px solid var(--line);
+  }
+  .ph img{width:100%;height:100%;object-fit:cover}
+  .ph .ph-fallback{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:8px;color:var(--taupe);text-align:center;padding:18px;
+    background:repeating-linear-gradient(135deg,var(--card),var(--card) 14px,#E4DECF 14px,#E4DECF 28px);
+  }
+  .ph .ph-fallback span{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--muted)}
+  .ph .ph-fallback small{font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+  .card .info{padding-top:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .card .name{font-family:var(--serif);font-size:20px;line-height:1.15}
+  .card .cat{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);margin-top:3px}
+  .card .price{font-size:14px;white-space:nowrap;padding-top:3px}
+  .add{
+    margin-top:12px;width:100%;background:transparent;border:1px solid var(--line);
+    font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    padding:11px;cursor:pointer;color:var(--ink);transition:.2s
+  }
+  .add:hover{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+
+  /* ---------- Studio ---------- */
+  .studio{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .studio-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+  .studio h2{font-size:clamp(32px,5vw,56px);font-style:italic;margin-bottom:24px}
+  .studio p{color:var(--muted);max-width:460px;margin-bottom:18px}
+  .info-list{margin-top:30px;font-size:14px}
+  .info-list div{display:flex;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+  .info-list .k{width:120px;flex:none;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);padding-top:2px}
+  .studio-visual{aspect-ratio:4/5;background:var(--card);border:1px solid var(--line);overflow:hidden}
+  .studio-visual img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .map-wrap{display:flex;flex-direction:column;gap:12px}
+  .map-embed{width:100%;aspect-ratio:4/5;border:1px solid var(--line);display:block;filter:grayscale(.25) contrast(1.02)}
+  .map-link{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+  .map-link:hover{color:var(--ink)}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:var(--bone);padding:70px 0 36px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:50px}
+  footer .brand{color:var(--bone);font-size:30px}
+  footer .brand-logo{height:52px}
+  footer .brand small{color:#9c948860}
+  footer h4{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#aaa093;margin-bottom:16px;font-weight:400}
+  footer a,footer p{color:#cfc8bb;font-size:14px;display:block;margin-bottom:9px}
+  footer a:hover{color:var(--bone)}
+  .foot-bottom{border-top:1px solid #38352f;padding-top:24px;display:flex;justify-content:space-between;
+    font-size:11px;letter-spacing:.1em;color:#8a8278;flex-wrap:wrap;gap:10px}
+
+  /* ---------- Cart drawer ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(20,19,16,.45);opacity:0;visibility:hidden;
+    transition:.3s;z-index:50}
+  .overlay.open{opacity:1;visibility:visible}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:420px;max-width:90vw;background:var(--bone);
+    z-index:60;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+    display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.12)}
+  .drawer.open{transform:translateX(0)}
+  .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:26px 28px;border-bottom:1px solid var(--line)}
+  .drawer-head h3{font-size:24px;font-style:italic}
+  .drawer-head button{background:none;border:none;font-size:24px;cursor:pointer;color:var(--ink);line-height:1}
+  .cart-items{flex:1;overflow-y:auto;padding:8px 28px}
+  .ci{display:flex;gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .ci-thumb{width:64px;height:80px;flex:none;background:repeating-linear-gradient(135deg,var(--card),var(--card) 8px,#E4DECF 8px,#E4DECF 16px);border:1px solid var(--line)}
+  .ci-thumb img{width:100%;height:100%;object-fit:cover}
+  .ci-mid{flex:1}
+  .ci-mid .n{font-family:var(--serif);font-size:18px;line-height:1.1}
+  .ci-mid .c{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);margin:3px 0 10px}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line)}
+  .qty button{width:28px;height:28px;background:none;border:none;cursor:pointer;font-size:15px;color:var(--ink)}
+  .qty span{width:30px;text-align:center;font-size:13px}
+  .ci-right{text-align:right;font-size:14px}
+  .ci-remove{display:block;margin-top:10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--taupe);background:none;border:none;cursor:pointer;text-decoration:underline}
+  .cart-empty{padding:60px 0;text-align:center;color:var(--muted);font-style:italic;font-family:var(--serif);font-size:22px}
+  .drawer-foot{padding:24px 28px;border-top:1px solid var(--line)}
+  .subtotal{display:flex;justify-content:space-between;font-size:14px;letter-spacing:.04em;margin-bottom:6px}
+  .subtotal strong{font-size:18px}
+  .ship-note{font-size:11px;color:var(--muted);margin-bottom:18px}
+  .drawer-foot .btn{width:100%;text-align:center;margin-bottom:10px}
+
+  /* ---------- Checkout modal ---------- */
+  .modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:24px}
+  .modal.open{display:flex}
+  .modal-bg{position:absolute;inset:0;background:rgba(20,19,16,.55)}
+  .modal-card{position:relative;background:var(--bone);max-width:440px;width:100%;padding:38px 34px;border:1px solid var(--line)}
+  .modal-card h3{font-size:28px;font-style:italic;margin-bottom:6px}
+  .modal-card p.sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+  .modal-card .opt{display:block;width:100%;text-align:left;border:1px solid var(--ink);background:transparent;
+    padding:16px 18px;margin-bottom:12px;cursor:pointer;transition:.2s;color:var(--ink)}
+  .modal-card .opt:hover{background:var(--ink);color:var(--bone)}
+  .modal-card .opt strong{font-family:var(--serif);font-size:18px;font-weight:500;display:block;letter-spacing:.02em}
+  .modal-card .opt span{font-size:12px;color:var(--muted)}
+  .modal-card .opt:hover span{color:#cfc8bb}
+  .modal-close{position:absolute;top:14px;right:18px;background:none;border:none;font-size:24px;cursor:pointer;color:var(--ink)}
+
+  @media(max-width:920px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .hero-copy{order:2}
+    .hero-photo{order:1;max-width:440px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:26px 18px}
+    .studio-grid{grid-template-columns:1fr;gap:36px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 18px}
+    .hero{padding:60px 0 50px}
+    .foot-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><img src="img/logo-dark.png" alt="TOOT studio · Sitges" class="brand-logo"></a>
+    <nav class="nav-links">
+      <a href="#collection" data-i18n="navCollection">Colección</a>
+      <a href="#studio" data-i18n="navStudio">Estudio</a>
+      <a href="#visit" data-i18n="navVisit">Visítanos</a>
+      <a href="https://wa.me/34657114788?text=%C2%A1Hola%20TOOT!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" data-i18n="navContact">Contáctanos</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" id="lang">
+        <button data-lang="es" class="active">ES</button>
+        <button data-lang="ca">CA</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <button class="cart-btn" id="openCart">
+        <span data-i18n="cart">Bolsa</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow" data-i18n="heroEyebrow">Colección SS26 · Diseñado en Barcelona</div>
+      <img src="img/logo-dark.png" alt="TOOT studio · Sitges" class="hero-logo">
+      <p class="lede" data-i18n="heroLede">Un estudio de moda de mujer en el corazón de Sitges. Piezas seleccionadas, materiales nobles y una mirada editorial. Curated by MRA.</p>
+      <div class="hero-cta">
+        <a href="#collection" class="btn" data-i18n="heroCta1">Ver la colección</a>
+        <a href="#visit" class="btn ghost" data-i18n="heroCta2">Visitar el estudio</a>
+      </div>
+    </div>
+    <div class="hero-photo"><img src="img/slip-dress.jpg" alt="TOOT SS26 — Sitges"></div>
+  </div>
+</section>
+
+<!-- ============ COLLECTION ============ -->
+<section class="sec" id="collection">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="colTitle">La colección</h2>
+      <div class="meta" data-i18n="colMeta">Spring · Summer 2026</div>
+    </div>
+    <div class="grid" id="grid"><!-- products injected by JS --></div>
+  </div>
+</section>
+
+<!-- ============ STUDIO ============ -->
+<section class="sec studio" id="studio">
+  <div class="wrap studio-grid">
+    <div>
+      <h2 data-i18n="studioTitle">El estudio</h2>
+      <p data-i18n="studioP1">TOOT nace como un open studio: un espacio donde la ropa se elige una a una. Diseñado en Barcelona, curado con mimo por MRA y presentado en Sitges.</p>
+      <p data-i18n="studioP2">Vestidos lenceros, faldas, punto, calzado de piel y bolsos. Cada pieza pensada para durar y para sentirse propia.</p>
+      <div class="info-list">
+        <div><div class="k" data-i18n="kPlace">Dónde</div><div>Carrer Jesús 32 · Sitges, Barcelona</div></div>
+        <div><div class="k" data-i18n="kHours">Horario</div><div data-i18n="vHours">Lunes a domingo · 10:00 – 14:00 y 17:00 – 21:00</div></div>
+        <div><div class="k" data-i18n="kOrigin">Origen</div><div data-i18n="vOrigin">Diseñado en Barcelona · Curated by MRA</div></div>
+      </div>
+    </div>
+    <div class="studio-visual"><img src="img/white-blouse.jpg" alt="TOOT estudio · Sitges"></div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="sec" id="visit">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="visitTitle">Visítanos</h2>
+      <div class="meta">SITGES · BARCELONA</div>
+    </div>
+    <div class="studio-grid">
+      <div>
+        <p style="color:var(--muted);max-width:460px;margin-bottom:24px" data-i18n="visitP">Pásate por el estudio o escríbenos por WhatsApp. Te ayudamos con tallas, reservas y envíos a toda España.</p>
+        <div class="hero-cta">
+          <a href="https://wa.me/34657114788" target="_blank" rel="noopener" class="btn" data-i18n="visitWa">Escribir por WhatsApp</a>
+          <a href="https://www.instagram.com/toot___studio/" target="_blank" rel="noopener" class="btn ghost">Instagram</a>
+        </div>
+        <div class="info-list">
+          <div><div class="k" data-i18n="kAddr">Dirección</div><div>Carrer Jesús 32, 08870 Sitges</div></div>
+          <div><div class="k" data-i18n="kPhone">Teléfono</div><div>+34 657 114 788</div></div>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe class="map-embed" src="https://www.google.com/maps?q=Carrer%20Jes%C3%BAs%2032%2C%2008870%20Sitges&hl=es&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="TOOT — Carrer Jesús 32, Sitges"></iframe>
+        <a class="map-link" href="https://maps.google.com/?q=Carrer+Jes%C3%BAs+32+08870+Sitges" target="_blank" rel="noopener"><span data-i18n="mapCta">Ver en el mapa →</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand"><img src="img/logo-light.png" alt="TOOT studio · Sitges" class="brand-logo"></div>
+        <p style="margin-top:16px;max-width:320px" data-i18n="footTag">Estudio de moda de mujer. Diseñado en Barcelona. Curated by MRA.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footVisit">Visítanos</h4>
+        <p>Carrer Jesús 32</p>
+        <p>08870 Sitges, Barcelona</p>
+        <p data-i18n="vHours">Lunes a domingo · 10:00 – 14:00 y 17:00 – 21:00</p>
+      </div>
+      <div>
+        <h4 data-i18n="footContact">Contacto</h4>
+        <a href="https://wa.me/34657114788" target="_blank" rel="noopener">WhatsApp · +34 657 114 788</a>
+        <a href="https://www.instagram.com/toot___studio/" target="_blank" rel="noopener">@toot___studio</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 TOOT Studio</span>
+      <span data-i18n="footRights">Todos los derechos reservados</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer-head">
+    <h3 data-i18n="cartTitle">Tu bolsa</h3>
+    <button id="closeCart" aria-label="Close">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="subtotal"><span data-i18n="subtotal">Subtotal</span><strong id="subtotal">0 €</strong></div>
+    <p class="ship-note" data-i18n="shipNote">Impuestos incluidos. Envío calculado al finalizar.</p>
+    <button class="btn" id="checkoutBtn" data-i18n="checkout">Finalizar compra</button>
+  </div>
+</aside>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div class="modal" id="modal">
+  <div class="modal-bg" id="modalBg"></div>
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose">×</button>
+    <h3 data-i18n="coTitle">Finalizar compra</h3>
+    <p class="sub" data-i18n="coSub">Elige cómo quieres completar tu pedido.</p>
+    <button class="opt" id="payCard">
+      <strong data-i18n="payCardT">Pagar con tarjeta</strong>
+      <span data-i18n="payCardS">Pago seguro con Stripe</span>
+    </button>
+    <button class="opt" id="payWa">
+      <strong data-i18n="payWaT">Reservar por WhatsApp</strong>
+      <span data-i18n="payWaS">Te confirmamos stock, talla y envío</span>
+    </button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   TOOT Studio — storefront logic
+   --------------------------------------------------------
+   ▸ Para conectar pagos reales con Stripe, pega abajo el
+     "Payment Link" de cada producto (stripe). Si está vacío,
+     el botón de tarjeta avisa y ofrece WhatsApp.
+   ▸ Para usar fotos reales: pon las imágenes en /img y
+     escribe el nombre en "img" de cada producto.
+   ========================================================= */
+
+const WHATSAPP = "34657114788";
+
+const PRODUCTS = [
+  { id:"slip-dress",  cat:"dress",   price:128, img:"slip-dress.jpg", stripe:"",
+    name:{es:"Vestido lencero",      ca:"Vestit lligacames", en:"Slip dress"} },
+  { id:"white-blouse",cat:"top",     price:95,  img:"white-blouse.jpg", stripe:"",
+    name:{es:"Blusa blanca",         ca:"Brusa blanca",      en:"White blouse"} },
+  { id:"embellished-jacket",cat:"outerwear",price:245, img:"embellished-jacket.jpg", stripe:"",
+    name:{es:"Chaqueta bordada",     ca:"Jaqueta brodada",   en:"Embellished jacket"} },
+  { id:"mini-skirt",  cat:"skirt",   price:89,  img:"", stripe:"",
+    name:{es:"Minifalda",            ca:"Minifaldilla",      en:"Mini skirt"} },
+  { id:"knit-top",    cat:"knit",    price:76,  img:"knit-top.jpg", stripe:"",
+    name:{es:"Top de punto",         ca:"Top de punt",       en:"Knit top"} },
+  { id:"wool-socks",  cat:"accessory",price:24, img:"wool-socks.jpg", stripe:"",
+    name:{es:"Calcetines de lana",   ca:"Mitjons de llana",  en:"Wool socks"} },
+  { id:"leather-sandal",cat:"shoes", price:165, img:"leather-sandal.jpg", stripe:"",
+    name:{es:"Sandalia de piel",     ca:"Sandàlia de pell",  en:"Leather sandal"} },
+  { id:"slingback",   cat:"shoes",   price:182, img:"", stripe:"",
+    name:{es:"Zapato slingback",     ca:"Sabata slingback",  en:"Slingback shoe"} },
+  { id:"leather-pouch",cat:"bag",    price:98,  img:"leather-pouch.jpg", stripe:"",
+    name:{es:"Bolso pouch de piel",  ca:"Bossa pouch de pell",en:"Leather pouch"} },
+  { id:"drawstring-bag",cat:"bag",   price:112, img:"drawstring-bag.jpg", stripe:"",
+    name:{es:"Bolso drawstring",     ca:"Bossa drawstring",  en:"Drawstring bag"} },
+];
+
+/* ---------- i18n ---------- */
+const I18N = {
+  es:{
+    brandSub:"ESTUDIO · SITGES", navCollection:"Colección", navStudio:"Estudio", navVisit:"Visítanos", navContact:"Contáctanos",
+    cart:"Bolsa",
+    heroEyebrow:"Colección SS26 · Diseñado en Barcelona",
+    heroLede:"Un estudio de moda de mujer en el corazón de Sitges. Piezas seleccionadas, materiales nobles y una mirada editorial. Curated by MRA.",
+    heroCta1:"Ver la colección", heroCta2:"Visitar el estudio",
+    colTitle:"La colección", colMeta:"Spring · Summer 2026",
+    studioTitle:"El estudio",
+    studioP1:"TOOT nace como un open studio: un espacio donde la ropa se elige una a una. Diseñado en Barcelona, curado con mimo por MRA y presentado en Sitges.",
+    studioP2:"Vestidos lenceros, faldas, punto, calzado de piel y bolsos. Cada pieza pensada para durar y para sentirse propia.",
+    kPlace:"Dónde", kHours:"Horario", kOrigin:"Origen", vHours:"Lunes a domingo · 10:00 – 14:00 y 17:00 – 21:00",
+    vOrigin:"Diseñado en Barcelona · Curated by MRA",
+    visitTitle:"Visítanos",
+    visitP:"Pásate por el estudio o escríbenos por WhatsApp. Te ayudamos con tallas, reservas y envíos a toda España.",
+    visitWa:"Escribir por WhatsApp", kAddr:"Dirección", kPhone:"Teléfono", mapCta:"Ver en el mapa →",
+    footTag:"Estudio de moda de mujer. Diseñado en Barcelona. Curated by MRA.",
+    footVisit:"Visítanos", footContact:"Contacto", footRights:"Todos los derechos reservados",
+    cartTitle:"Tu bolsa", subtotal:"Subtotal", shipNote:"Impuestos incluidos. Envío calculado al finalizar.",
+    checkout:"Finalizar compra", add:"Añadir", emptyCart:"Tu bolsa está vacía",
+    coTitle:"Finalizar compra", coSub:"Elige cómo quieres completar tu pedido.",
+    payCardT:"Pagar con tarjeta", payCardS:"Pago seguro con Stripe",
+    payWaT:"Reservar por WhatsApp", payWaS:"Te confirmamos stock, talla y envío",
+    waMsg:"¡Hola TOOT! Quiero hacer este pedido:", waTotal:"Total", soon:"El pago con tarjeta estará disponible muy pronto. Te llevamos a WhatsApp para completar el pedido."
+  },
+  ca:{
+    brandSub:"ESTUDI · SITGES", navCollection:"Col·lecció", navStudio:"Estudi", navVisit:"Visita'ns", navContact:"Contacta'ns",
+    cart:"Bossa",
+    heroEyebrow:"Col·lecció SS26 · Dissenyat a Barcelona",
+    heroLede:"Un estudi de moda de dona al cor de Sitges. Peces seleccionades, materials nobles i una mirada editorial. Curated by MRA.",
+    heroCta1:"Veure la col·lecció", heroCta2:"Visitar l'estudi",
+    colTitle:"La col·lecció", colMeta:"Spring · Summer 2026",
+    studioTitle:"L'estudi",
+    studioP1:"TOOT neix com un open studio: un espai on la roba es tria una a una. Dissenyat a Barcelona, curat amb cura per MRA i presentat a Sitges.",
+    studioP2:"Vestits lligacames, faldilles, punt, calçat de pell i bosses. Cada peça pensada per durar i per sentir-se pròpia.",
+    kPlace:"On", kHours:"Horari", kOrigin:"Origen", vHours:"De dilluns a diumenge · 10:00 – 14:00 i 17:00 – 21:00",
+    vOrigin:"Dissenyat a Barcelona · Curated by MRA",
+    visitTitle:"Visita'ns",
+    visitP:"Passa per l'estudi o escriu-nos per WhatsApp. T'ajudem amb talles, reserves i enviaments a tot Espanya.",
+    visitWa:"Escriure per WhatsApp", kAddr:"Adreça", kPhone:"Telèfon", mapCta:"Veure al mapa →",
+    footTag:"Estudi de moda de dona. Dissenyat a Barcelona. Curated by MRA.",
+    footVisit:"Visita'ns", footContact:"Contacte", footRights:"Tots els drets reservats",
+    cartTitle:"La teva bossa", subtotal:"Subtotal", shipNote:"Impostos inclosos. Enviament calculat al finalitzar.",
+    checkout:"Finalitzar compra", add:"Afegir", emptyCart:"La teva bossa és buida",
+    coTitle:"Finalitzar compra", coSub:"Tria com vols completar la comanda.",
+    payCardT:"Pagar amb targeta", payCardS:"Pagament segur amb Stripe",
+    payWaT:"Reservar per WhatsApp", payWaS:"Et confirmem estoc, talla i enviament",
+    waMsg:"Hola TOOT! Vull fer aquesta comanda:", waTotal:"Total", soon:"El pagament amb targeta estarà disponible molt aviat. Et portem a WhatsApp per completar la comanda."
+  },
+  en:{
+    brandSub:"STUDIO · SITGES", navCollection:"Collection", navStudio:"Studio", navVisit:"Visit", navContact:"Contact",
+    cart:"Bag",
+    heroEyebrow:"SS26 Collection · Designed in Barcelona",
+    heroLede:"A women's fashion studio in the heart of Sitges. Curated pieces, fine materials and an editorial eye. Curated by MRA.",
+    heroCta1:"View the collection", heroCta2:"Visit the studio",
+    colTitle:"The collection", colMeta:"Spring · Summer 2026",
+    studioTitle:"The studio",
+    studioP1:"TOOT began as an open studio: a space where each piece is chosen one by one. Designed in Barcelona, lovingly curated by MRA and presented in Sitges.",
+    studioP2:"Slip dresses, skirts, knitwear, leather footwear and bags. Every piece made to last and to feel like your own.",
+    kPlace:"Where", kHours:"Hours", kOrigin:"Origin", vHours:"Monday to Sunday · 10:00 – 14:00 & 17:00 – 21:00",
+    vOrigin:"Designed in Barcelona · Curated by MRA",
+    visitTitle:"Visit us",
+    visitP:"Drop by the studio or message us on WhatsApp. We help with sizing, holds and shipping across Spain.",
+    visitWa:"Message on WhatsApp", kAddr:"Address", kPhone:"Phone", mapCta:"View on map →",
+    footTag:"Women's fashion studio. Designed in Barcelona. Curated by MRA.",
+    footVisit:"Visit", footContact:"Contact", footRights:"All rights reserved",
+    cartTitle:"Your bag", subtotal:"Subtotal", shipNote:"Taxes included. Shipping calculated at checkout.",
+    checkout:"Checkout", add:"Add", emptyCart:"Your bag is empty",
+    coTitle:"Checkout", coSub:"Choose how you'd like to complete your order.",
+    payCardT:"Pay by card", payCardS:"Secure payment with Stripe",
+    payWaT:"Reserve via WhatsApp", payWaS:"We confirm stock, size and shipping",
+    waMsg:"Hi TOOT! I'd like to place this order:", waTotal:"Total", soon:"Card payment is coming very soon. We'll take you to WhatsApp to complete your order."
+  }
+};
+
+const CAT = {
+  dress:{es:"Vestido",ca:"Vestit",en:"Dress"}, skirt:{es:"Falda",ca:"Faldilla",en:"Skirt"},
+  top:{es:"Top",ca:"Top",en:"Top"}, outerwear:{es:"Chaqueta",ca:"Jaqueta",en:"Jacket"},
+  knit:{es:"Punto",ca:"Punt",en:"Knit"}, accessory:{es:"Accesorio",ca:"Accessori",en:"Accessory"},
+  shoes:{es:"Calzado",ca:"Calçat",en:"Footwear"}, bag:{es:"Bolso",ca:"Bossa",en:"Bag"}
+};
+
+/* ---------- State ---------- */
+let lang = "es";
+let cart = {};
+try { const s = localStorage.getItem("toot_cart"); if(s) cart = JSON.parse(s); } catch(e){}
+try { const l = localStorage.getItem("toot_lang"); if(l && I18N[l]) lang = l; } catch(e){}
+
+const money = n => new Intl.NumberFormat(lang==="en"?"en-IE":"es-ES",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);
+const t = k => (I18N[lang] && I18N[lang][k]) || k;
+const pName = p => p.name[lang] || p.name.es;
+
+/* ---------- Render products ---------- */
+function imgFail(el){
+  el.parentNode.innerHTML = '<div class="ph-fallback"><span>'+el.alt+'</span><small>TOOT · SS26</small></div>';
+}
+function renderGrid(){
+  const g = document.getElementById("grid");
+  g.innerHTML = PRODUCTS.map(p=>{
+    const fb = p.img ? "" : `<div class="ph-fallback"><span>${pName(p)}</span><small>TOOT · SS26</small></div>`;
+    const img = p.img ? `<img src="img/${p.img}" alt="${pName(p)}" loading="lazy" onerror="imgFail(this)">` : "";
+    return `<article class="card">
+      <div class="ph">${fb}${img}</div>
+      <div class="info">
+        <div><div class="name">${pName(p)}</div><div class="cat">${CAT[p.cat][lang]}</div></div>
+        <div class="price">${money(p.price)}</div>
+      </div>
+      <button class="add" data-add="${p.id}">${t("add")}</button>
+    </article>`;
+  }).join("");
+}
+
+/* ---------- Cart ---------- */
+function saveCart(){ try{ localStorage.setItem("toot_cart", JSON.stringify(cart)); }catch(e){} }
+function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+function cartTotal(){ return PRODUCTS.reduce((s,p)=> s + (cart[p.id]||0)*p.price, 0); }
+
+function addToCart(id){ cart[id]=(cart[id]||0)+1; saveCart(); renderCart(); openDrawer(); }
+function setQty(id,q){ if(q<=0) delete cart[id]; else cart[id]=q; saveCart(); renderCart(); }
+
+function renderCart(){
+  document.getElementById("cartCount").textContent = cartCount();
+  const box = document.getElementById("cartItems");
+  const ids = Object.keys(cart).filter(id=>cart[id]>0);
+  if(!ids.length){ box.innerHTML = `<div class="cart-empty">${t("emptyCart")}</div>`; }
+  else{
+    box.innerHTML = ids.map(id=>{
+      const p = PRODUCTS.find(x=>x.id===id); const q = cart[id];
+      const img = p.img ? `<img src="img/${p.img}" alt="">` : "";
+      return `<div class="ci">
+        <div class="ci-thumb">${img}</div>
+        <div class="ci-mid">
+          <div class="n">${pName(p)}</div>
+          <div class="c">${CAT[p.cat][lang]}</div>
+          <div class="qty">
+            <button data-dec="${id}">−</button><span>${q}</span><button data-inc="${id}">+</button>
+          </div>
+        </div>
+        <div class="ci-right">${money(p.price*q)}
+          <button class="ci-remove" data-rm="${id}">${lang==="en"?"Remove":lang==="ca"?"Treure":"Quitar"}</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  document.getElementById("subtotal").textContent = money(cartTotal());
+}
+
+/* ---------- Drawer / modal ---------- */
+const overlay = document.getElementById("overlay");
+const drawer = document.getElementById("drawer");
+const modal = document.getElementById("modal");
+function openDrawer(){ drawer.classList.add("open"); overlay.classList.add("open"); }
+function closeDrawer(){ drawer.classList.remove("open"); overlay.classList.remove("open"); }
+function openModal(){ if(!cartCount()) return; modal.classList.add("open"); }
+function closeModal(){ modal.classList.remove("open"); }
+
+/* ---------- Checkout actions ---------- */
+function checkoutWhatsApp(){
+  const lines = Object.keys(cart).filter(id=>cart[id]>0).map(id=>{
+    const p = PRODUCTS.find(x=>x.id===id);
+    return `• ${cart[id]}× ${pName(p)} — ${money(p.price*cart[id])}`;
+  });
+  const msg = `${t("waMsg")}\n${lines.join("\n")}\n${t("waTotal")}: ${money(cartTotal())}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+function checkoutCard(){
+  // Single-item carts with a configured Stripe Payment Link go straight to Stripe.
+  const ids = Object.keys(cart).filter(id=>cart[id]>0);
+  if(ids.length===1){
+    const p = PRODUCTS.find(x=>x.id===ids[0]);
+    if(p.stripe){ window.open(p.stripe, "_blank"); return; }
+  }
+  // Otherwise (multi-item or links not set yet) fall back to WhatsApp ordering.
+  alert(t("soon"));
+  checkoutWhatsApp();
+}
+
+/* ---------- Language ---------- */
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.getAttribute("data-i18n");
+    if(I18N[lang] && I18N[lang][k]!==undefined) el.textContent = I18N[lang][k];
+  });
+  document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("active", b.dataset.lang===lang));
+  renderGrid(); renderCart();
+}
+function setLang(l){ lang=l; try{localStorage.setItem("toot_lang",l);}catch(e){} applyLang(); }
+
+/* ---------- Events ---------- */
+document.addEventListener("click", e=>{
+  const a=e.target.closest("[data-add]"); if(a){ addToCart(a.dataset.add); }
+  const inc=e.target.closest("[data-inc]"); if(inc){ setQty(inc.dataset.inc,(cart[inc.dataset.inc]||0)+1); }
+  const dec=e.target.closest("[data-dec]"); if(dec){ setQty(dec.dataset.dec,(cart[dec.dataset.dec]||0)-1); }
+  const rm=e.target.closest("[data-rm]"); if(rm){ setQty(rm.dataset.rm,0); }
+  const lb=e.target.closest("#lang button"); if(lb){ setLang(lb.dataset.lang); }
+});
+document.getElementById("openCart").onclick = openDrawer;
+document.getElementById("closeCart").onclick = closeDrawer;
+overlay.onclick = closeDrawer;
+document.getElementById("checkoutBtn").onclick = ()=>{ if(cartCount()){ closeDrawer(); openModal(); } };
+document.getElementById("modalClose").onclick = closeModal;
+document.getElementById("modalBg").onclick = closeModal;
+document.getElementById("payWa").onclick = ()=>{ closeModal(); checkoutWhatsApp(); };
+document.getElementById("payCard").onclick = ()=>{ closeModal(); checkoutCard(); };
+
+/* ---------- Init ---------- */
+applyLang();
+</script>
+</body>
+</html>
